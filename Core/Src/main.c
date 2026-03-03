@@ -22,7 +22,6 @@
 #include "fdcan.h"
 #include "usart.h"
 #include "lwip.h"
-#include "memorymap.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
