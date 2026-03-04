@@ -53,7 +53,6 @@ extern FDCAN_HandleTypeDef hfdcan1;
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
-void MainTask(void *argument);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/

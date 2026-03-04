@@ -58,6 +58,7 @@
 extern ETH_HandleTypeDef heth;
 extern FDCAN_HandleTypeDef hfdcan1;
 extern TIM_HandleTypeDef htim6;
+extern HCD_HandleTypeDef hhcd_USB_OTG_HS;
 
 /* USER CODE BEGIN EV */
 
@@ -215,6 +216,14 @@ void ETH_IRQHandler(void)
   /* USER CODE BEGIN ETH_IRQn 1 */
 
   /* USER CODE END ETH_IRQn 1 */
+}
+
+/**
+  * @brief This function handles USB OTG HS global interrupt.
+  */
+void OTG_HS_IRQHandler(void)
+{
+  HAL_HCD_IRQHandler(&hhcd_USB_OTG_HS);
 }
 
 /* USER CODE BEGIN 1 */

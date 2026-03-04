@@ -13,13 +13,13 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
 
 set(Application_Src
-    firmware/src/app.cpp
-    firmware/src/mros2.cpp
-    firmware/src/CANFD.cpp
+    Core/driver/app_main.c
+    Core/driver/usb_ds4_host.c
+    Core/driver/udp_telemetry.c
 )
 
 set(Include_Dirs
-    ${CMAKE_SOURCE_DIR}/firmware/include
+    ${CMAKE_SOURCE_DIR}/Core/driver
 )
 
 # Define the build type
@@ -48,7 +48,6 @@ add_executable(${CMAKE_PROJECT_NAME})
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
-add_subdirectory(Middlewares/Third_Party/embeddedRTPS)
 
 # Link directories setup
 target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
@@ -69,6 +68,5 @@ target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
 # Add linked libraries
 target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
-    embeddedRTPS
     # Add user defined libraries
 )

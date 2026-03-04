@@ -3,7 +3,6 @@
 .mxproject
 *.launch
 /build/
-/Drivers/
 
 # CMake
 CMakeLists.txt.user
